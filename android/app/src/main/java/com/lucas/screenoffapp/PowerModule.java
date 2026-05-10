@@ -5,6 +5,7 @@ import android.app.admin.DevicePolicyManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
@@ -70,11 +71,20 @@ public class PowerModule extends ReactContextBaseJavaModule {
                         public void run() {
                             try {
                                 dpm.lockNow();
+                                Activity currentActivity = getCurrentActivity();
+                                if (currentActivity != null) {
+                                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                                        currentActivity.finishAndRemoveTask();
+                                    } else {
+                                        currentActivity.finishAffinity();
+                                    }
+                                }
                             } catch (Throwable ignored) {
                                 // lockNow may not return control if the screen locks immediately.
                             }
                         }
                     }, 250);
+                    safeCallback(callback, null, "Écran verrouillé et application fermée");
                 } catch (Throwable t) {
                     safeCallback(callback, t.getMessage(), null);
                 }

@@ -8,7 +8,7 @@
     "format": "biome format . --write",
     "check": "biome check .",
     "android": "expo run:android",
-    "ios": "expo run:ios"
+    "generate-apk": "cd android && ./gradlew clean && ./gradlew assembleRelease && cd .."
   },
   "dependencies": {
     "expo": "^54.0.6",
