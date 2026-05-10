@@ -1,12 +1,79 @@
-import React from "react";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { useEffect, useState } from "react";
+import { NativeModules, Text, TouchableOpacity, View } from "react-native";
+import styles from "./styles";
 
-// Note: We will link the native 'PowerModule' here in the next step
 export default function App() {
+  const [status, setStatus] = useState("Chargement...");
+
+  useEffect(() => {
+    const { PowerModule } = NativeModules;
+    if (
+      !PowerModule ||
+      typeof PowerModule.isAdminActive !== "function" ||
+      typeof PowerModule.lockScreen !== "function" ||
+      typeof PowerModule.requestAdminPermission !== "function"
+    ) {
+      setStatus("Module natif non lié");
+      return;
+    }
+
+    try {
+      PowerModule.isAdminActive((error, active) => {
+        if (error) {
+          setStatus(`Impossible de vérifier l'état admin : ${error}`);
+          return;
+        }
+        setStatus(active ? "Admin activé" : "Admin non activé");
+      });
+    } catch (error) {
+      setStatus(`Erreur JS : ${error?.message || String(error)}`);
+    }
+  }, []);
+
   const handleLock = () => {
-    console.log("Lock requested!");
-    // This is where we call the native module:
-    // PowerModule.lockScreen();
+    const { PowerModule } = NativeModules;
+    if (
+      !PowerModule ||
+      typeof PowerModule.isAdminActive !== "function" ||
+      typeof PowerModule.lockScreen !== "function" ||
+      typeof PowerModule.requestAdminPermission !== "function"
+    ) {
+      setStatus("Module natif non lié");
+      return;
+    }
+
+    setStatus("Vérification admin...");
+    try {
+      PowerModule.isAdminActive((error, active) => {
+        if (error) {
+          setStatus(`Erreur admin : ${error}`);
+          return;
+        }
+
+        if (!active) {
+          setStatus("Admin non activé. Demande permission...");
+          PowerModule.requestAdminPermission((requestError, requestResult) => {
+            if (requestError) {
+              setStatus(`Erreur permission : ${requestError}`);
+              return;
+            }
+            setStatus(String(requestResult));
+          });
+          return;
+        }
+
+        setStatus("Admin activé");
+        PowerModule.lockScreen((lockError, lockResult) => {
+          if (lockError) {
+            setStatus(`Erreur verrouillage : ${lockError}`);
+            return;
+          }
+          setStatus(String(lockResult));
+        });
+      });
+    } catch (error) {
+      setStatus(`Erreur JS : ${error?.message || String(error)}`);
+    }
   };
 
   return (
@@ -14,25 +81,7 @@ export default function App() {
       <TouchableOpacity style={styles.button} onPress={handleLock}>
         <Text style={styles.text}>LOCK SCREEN</Text>
       </TouchableOpacity>
+      <Text style={styles.status}>{status}</Text>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#121212",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  button: {
-    width: 200,
-    height: 200,
-    borderRadius: 100,
-    backgroundColor: "#ff4444",
-    justifyContent: "center",
-    alignItems: "center",
-    elevation: 10,
-  },
-  text: { color: "white", fontWeight: "bold", fontSize: 20 },
-});

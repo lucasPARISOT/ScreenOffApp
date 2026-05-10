@@ -1,3 +1,41 @@
-node_modules
-.vscode
-.expo
+# Dependencies
+node_modules/
+
+# Expo / IDE
+.expo/
+.vscode/
+.idea/
+*.iml
+
+# Native Build Artifacts (The "Cake")
+android/app/build/
+android/build/
+ios/build/
+bin/
+build/
+out/
+*.apk
+*.aab
+
+# Local Configuration (The "Personal Stuff")
+android/local.properties
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Security (The "Keys")
+*.jks
+*.keystore
+*.p12
+*.key
+*.pem
+
+# Gradle 
+.gradle/
+# Note: We do NOT ignore the 'gradle/' folder so the wrapper stays in Git
+
+# OS specific files
+.DS_Store
+Thumbs.db
