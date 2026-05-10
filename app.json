@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "Screen Off App",
+    "slug": "screen-off-app",
+    "version": "0.0.1",
+    "main": "node_modules/expo/AppEntry.js",
+    "android": {
+      "package": "com.lucas.screenoffapp",
+      "permissions": [
+        "BIND_ACCESSIBILITY_SERVICE"
+      ]
+    },
+    "plugins": [
+      "expo-dev-client"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "323224e0-3588-45d5-bd78-717e7c497217"
+      }
+    }
+  }
+}
