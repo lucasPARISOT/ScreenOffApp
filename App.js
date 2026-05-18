@@ -6,23 +6,7 @@ export default function App() {
   const [status, setStatus] = useState("Chargement...");
   const [showUI, setShowUI] = useState(true);
 
-  const isPowerModuleReady = () => {
-    const { PowerModule } = NativeModules;
-    return (
-      PowerModule &&
-      typeof PowerModule.isAdminActive === "function" &&
-      typeof PowerModule.lockScreen === "function" &&
-      typeof PowerModule.requestAdminPermission === "function"
-    );
-  };
-
   const autoLock = () => {
-    if (!isPowerModuleReady()) {
-      setStatus("Module natif non lié");
-      setShowUI(true);
-      return;
-    }
-
     const { PowerModule } = NativeModules;
     try {
       PowerModule.lockScreen((lockError, lockResult) => {
@@ -41,11 +25,6 @@ export default function App() {
   };
 
   const requestAdminPermission = () => {
-    if (!isPowerModuleReady()) {
-      setStatus("Module natif non lié");
-      return;
-    }
-
     const { PowerModule } = NativeModules;
     try {
       PowerModule.requestAdminPermission((requestError, requestResult) => {
@@ -61,12 +40,6 @@ export default function App() {
   };
 
   useEffect(() => {
-    if (!isPowerModuleReady()) {
-      setStatus("Module natif non lié");
-      setShowUI(true);
-      return;
-    }
-
     const { PowerModule } = NativeModules;
     try {
       PowerModule.isAdminActive((error, active) => {
