@@ -8,60 +8,46 @@ export default function App() {
 
   const autoLock = () => {
     const { PowerModule } = NativeModules;
-    try {
-      PowerModule.lockScreen((lockError, lockResult) => {
-        if (lockError) {
-          setStatus(`Erreur verrouillage : ${lockError}`);
-          setShowUI(true);
-          return;
-        }
+    PowerModule.lockScreen((lockError, lockResult) => {
+      if (lockError) {
+        setStatus(`Erreur verrouillage : ${lockError}`);
+        setShowUI(true);
+        return;
+      }
 
-        setStatus(String(lockResult));
-      });
-    } catch (error) {
-      setStatus(`Erreur JS : ${error?.message || String(error)}`);
-      setShowUI(true);
-    }
+      setStatus(String(lockResult));
+    });
   };
 
   const requestAdminPermission = () => {
     const { PowerModule } = NativeModules;
-    try {
-      PowerModule.requestAdminPermission((requestError, requestResult) => {
-        if (requestError) {
-          setStatus(`Erreur permission : ${requestError}`);
-          return;
-        }
-        setStatus(String(requestResult));
-      });
-    } catch (error) {
-      setStatus(`Erreur JS : ${error?.message || String(error)}`);
-    }
+    PowerModule.requestAdminPermission((requestError, requestResult) => {
+      if (requestError) {
+        setStatus(`Erreur permission : ${requestError}`);
+        return;
+      }
+      setStatus(String(requestResult));
+    });
   };
 
   useEffect(() => {
     const { PowerModule } = NativeModules;
-    try {
-      PowerModule.isAdminActive((error, active) => {
-        if (error) {
-          setStatus(`Impossible de vérifier l'état admin : ${error}`);
-          setShowUI(true);
-          return;
-        }
-
-        if (active) {
-          setShowUI(false);
-          autoLock();
-          return;
-        }
-
-        setStatus("Admin non activé");
+    PowerModule.isAdminActive((error, active) => {
+      if (error) {
+        setStatus(`Impossible de vérifier l'état admin : ${error}`);
         setShowUI(true);
-      });
-    } catch (error) {
-      setStatus(`Erreur JS : ${error?.message || String(error)}`);
+        return;
+      }
+
+      if (active) {
+        setShowUI(false);
+        autoLock();
+        return;
+      }
+
+      setStatus("Admin non activé");
       setShowUI(true);
-    }
+    });
   }, []);
 
   if (!showUI) {
