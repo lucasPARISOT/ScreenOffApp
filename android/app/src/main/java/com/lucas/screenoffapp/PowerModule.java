@@ -99,9 +99,11 @@ public class PowerModule extends ReactContextBaseJavaModule {
             @Override
             public void run() {
                 try {
-                    Intent intent = new Intent(Settings.ACTION_SECURITY_SETTINGS);
+                    ComponentName adminName = new ComponentName(context, ScreenLockReceiver.class);
 
-                    safeCallback(callback, null, "Ouvrez les paramètres de sécurité et activez l'administration pour cette app");
+                    Intent intent = new Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN);
+                    intent.putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, adminName);
+                    intent.putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION, "Veuillez activer l'administration pour cette application");
 
                     new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
                         @Override
