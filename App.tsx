@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { NativeModules, Text, TouchableOpacity, View } from "react-native";
 import styles from "./styles";
 
@@ -6,9 +6,9 @@ export default function App() {
   const [status, setStatus] = useState("Chargement...");
   const [showUI, setShowUI] = useState(true);
 
-  const autoLock = () => {
+  const autoLock = useCallback(() => {
     const { PowerModule } = NativeModules;
-    PowerModule.lockScreen((lockError, lockResult) => {
+    PowerModule.lockScreen((lockError: string, lockResult: object) => {
       if (lockError) {
         setStatus(`Erreur verrouillage : ${lockError}`);
         setShowUI(true);
@@ -17,22 +17,24 @@ export default function App() {
 
       setStatus(String(lockResult));
     });
-  };
+  }, []);
 
-  const requestAdminPermission = () => {
+  const requestAdminPermission = useCallback(() => {
     const { PowerModule } = NativeModules;
-    PowerModule.requestAdminPermission((requestError, requestResult) => {
-      if (requestError) {
-        setStatus(`Erreur permission : ${requestError}`);
-        return;
-      }
-      setStatus(String(requestResult));
-    });
-  };
+    PowerModule.requestAdminPermission(
+      (requestError: string, requestResult: object) => {
+        if (requestError) {
+          setStatus(`Erreur permission : ${requestError}`);
+          return;
+        }
+        setStatus(String(requestResult));
+      },
+    );
+  }, []);
 
   useEffect(() => {
     const { PowerModule } = NativeModules;
-    PowerModule.isAdminActive((error, active) => {
+    PowerModule.isAdminActive((error: string, active: boolean) => {
       if (error) {
         setStatus(`Impossible de vérifier l'état admin : ${error}`);
         setShowUI(true);

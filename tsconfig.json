@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    /* Base Options */
+    "allowJs": true,
+    "jsx": "react-jsx",
+
+    /* Strict Type-Checking Rules */
+    "strict": true,
+    "noImplicitAny": true,
+    "skipLibCheck": true,
+    "outDir": "./build"
+  },
+  "include": ["**/*"],
+  "exclude": ["node_modules", "build", "dist"]
+}
