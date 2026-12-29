@@ -1,11 +1,36 @@
-To launch on android phone (locally)
+# Launch locally on an Android phone
 
-1. Expo go account login and setup
-2. 
+## Prerequisites
+
+- Android Studio or the Android SDK installed.
+- A USB cable or another way to transfer a file to the phone.
+- Android device debugging or APK installation enabled.
+- The app's Android device-administration permission enabled on the phone.
+
+## Build a debug APK
+
+From the repository root, run:
+
+```bash
+./gradlew assembleDebug
 ```
-cd android
-./gradlew assembleRelease
+
+On systems where the Gradle wrapper is not executable, use:
+
+```bash
+sh gradlew assembleDebug
 ```
-3. /home/lucas/ScreenOffApp/android/app/build/outputs/apk/release and rename the apk
-4. Transfer to phone
-5. Launch !
+
+The debug APK is created at:
+
+```text
+app/build/outputs/apk/debug/app-debug.apk
+```
+
+## Install on a phone
+
+1. Transfer `app-debug.apk` to the phone.
+2. Open the APK using a file manager.
+3. Approve installation from that source if Android asks.
+4. Launch **Screen Off App**.
+5. When prompted, open Android's device-administration settings and enable the app.

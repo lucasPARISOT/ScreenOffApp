@@ -1,8 +1,7 @@
 # Dependencies
 node_modules/
 
-# Expo / IDE
-.expo/
+# IDE
 .vscode/
 .idea/
 *.iml
@@ -18,7 +17,7 @@ out/
 *.aab
 
 # Local Configuration (The "Personal Stuff")
-android/local.properties
+local.properties
 .env
 .env.local
 .env.development.local

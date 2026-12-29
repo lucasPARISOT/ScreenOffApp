@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Screen Off App</string>
+    <string name="admin_active_status">Device administration is active.</string>
+    <string name="admin_inactive_status">Device administration is not enabled.</string>
+    <string name="enable_admin">Enable device administration</string>
+    <string name="lock_screen">Lock screen</string>
+    <string name="admin_permission_explanation">Allow this app to lock the screen from its own action.</string>
+    <string name="admin_settings_unavailable">Android device administration settings are unavailable.</string>
+</resources>
