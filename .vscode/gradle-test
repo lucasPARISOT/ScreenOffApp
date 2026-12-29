@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+args=()
+for arg in "$@"; do
+  if [[ "$arg" == ":app:test" ]]; then
+    arg=":app:testDebugUnitTest"
+  fi
+  args+=("$arg")
+done
+
+./gradlew "${args[@]}"
+status=$?
+
+mkdir -p app/build/test-results/test
+cp app/build/test-results/testDebugUnitTest/*.xml app/build/test-results/test/ 2>/dev/null || true
+
+exit "$status"

@@ -2,7 +2,10 @@
 node_modules/
 
 # IDE
-.vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/gradle-test
 .idea/
 *.iml
 

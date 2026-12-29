@@ -1,4 +1,22 @@
 {
   "editor.defaultFormatter": "biomejs.biome",
-  "java.compile.nullAnalysis.mode": "automatic"
+  "java.compile.nullAnalysis.mode": "automatic",
+  "java.test.defaultConfig": "Android debug unit tests",
+  "java.test.config": [
+    {
+      "name": "Android debug unit tests",
+      "workingDirectory": "${workspaceFolder}",
+      "preLaunchTask": "Compile Android debug unit tests",
+      "classPaths": [
+        "${workspaceFolder}/app/build/tmp/kotlin-classes/debugUnitTest",
+        "${workspaceFolder}/app/build/classes/kotlin/debugUnitTest",
+        "${workspaceFolder}/app/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes",
+        "${workspaceFolder}/app/build/test-runtime/junit-4.13.2.jar",
+        "${workspaceFolder}/app/build/test-runtime/hamcrest-core-1.3.jar",
+        "${workspaceFolder}/app/build/test-runtime/kotlin-stdlib-2.1.20.jar"
+      ]
+    }
+  ],
+  "kotlinTestAdapter.gradleCommand": "./.vscode/gradle-test",
+  "java.configuration.updateBuildConfiguration": "automatic"
 }

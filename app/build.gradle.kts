@@ -28,6 +28,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     compileOptions {
@@ -40,6 +41,15 @@ android {
     }
 }
 
+tasks.register("debugUnitTestClasses") {
+    dependsOn("assembleDebugUnitTest", "copyAndroidTestRuntime")
+}
+
+tasks.register<Copy>("copyAndroidTestRuntime") {
+    from(configurations.getByName("debugUnitTestRuntimeClasspath"))
+    into(layout.buildDirectory.dir("test-runtime"))
+}
+
 dependencies {
     implementation(platform("androidx.compose:compose-bom:2025.06.01"))
     implementation("androidx.activity:activity-compose:1.10.1")
@@ -48,4 +58,6 @@ dependencies {
     implementation("androidx.compose.ui:ui-tooling-preview")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
+
+    testImplementation("junit:junit:4.13.2")
 }
