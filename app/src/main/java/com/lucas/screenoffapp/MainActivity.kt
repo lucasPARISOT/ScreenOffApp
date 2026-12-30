@@ -6,27 +6,31 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 class MainActivity : ComponentActivity() {
     private companion object {
@@ -58,13 +62,11 @@ class MainActivity : ComponentActivity() {
             }
         } else {
             setContent {
-                ScreenOffAppTheme {
-                    ScreenOffScreen(
-                        statusText = statusText,
-                        actionText = stringResource(R.string.enable_admin),
-                        onAction = ::requestAdminPermission,
-                    )
-                }
+                ScreenOffScreen(
+                    statusText = statusText,
+                    actionText = stringResource(R.string.enable_admin),
+                    onAction = ::requestAdminPermission,
+                )
             }
         }
     }
@@ -119,57 +121,51 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun ScreenOffAppTheme(content: @Composable () -> Unit) {
-    MaterialTheme(
-        colorScheme = MaterialTheme.colorScheme.copy(
-            background = Color(0xFF121212),
-            surface = Color(0xFF121212),
-            onBackground = Color.White,
-            onSurface = Color.White,
-            primary = Color(0xFFFF4444),
-            onPrimary = Color.White,
-        ),
-        content = content,
-    )
-}
-
-@Composable
 private fun ScreenOffScreen(
     statusText: String,
     actionText: String,
     onAction: () -> Unit,
 ) {
-    Surface(
-        modifier = Modifier.fillMaxSize(),
-        color = MaterialTheme.colorScheme.background,
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF121212)),
+        contentAlignment = Alignment.Center,
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(24.dp),
+            modifier = Modifier.padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            Text(
+            BasicText(
                 text = statusText,
                 modifier = Modifier.padding(bottom = 24.dp),
-                color = MaterialTheme.colorScheme.onBackground,
-                textAlign = TextAlign.Center,
-                style = MaterialTheme.typography.titleLarge,
-            )
-            Button(
-                onClick = onAction,
-                modifier = Modifier.size(200.dp),
-                shape = CircleShape,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onPrimary,
-                ),
-            ) {
-                Text(
-                    text = actionText,
+                style = TextStyle(
+                    color = Color.White,
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Medium,
                     textAlign = TextAlign.Center,
-                    style = MaterialTheme.typography.titleLarge,
+                ),
+            )
+            Box(
+                modifier = Modifier
+                    .size(200.dp)
+                    .clip(CircleShape)
+                    .background(Color(0xFFFF4444))
+                    .clickable(
+                        role = Role.Button,
+                        onClick = onAction,
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
+                BasicText(
+                    text = actionText,
+                    style = TextStyle(
+                        color = Color.White,
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Medium,
+                        textAlign = TextAlign.Center,
+                    ),
                 )
             }
         }
